@@ -167,15 +167,3 @@ export KEYSTORE_PASSWORD='你的密钥库密码'
 export KEY_ALIAS=itemreminder
 ./build.sh            # 产物：build/item-reminder.apk（正式签名）
 ```
-
-## 签名密钥（1.3.1 起，100 年有效期）
-
-- 1.3.1 起使用正式签名密钥 `item-reminder-release.keystore`（RSA 4096、SHA256withRSA、
-  别名 `itemreminder`、证书有效期 100 年）签名，不再使用 debug 签名。
-- `build.sh` 从环境变量 `KEYSTORE` / `KEYSTORE_PASSWORD` / `KEY_ALIAS` 读取签名信息，
-  密码不写进源码；缺失时脚本会报错并打印用法。
-- **务必私密保管密钥文件和密码**：任何人拿到密钥+密码，都能签出冒充本应用的更新包；
-  不要把密钥文件或密码分享给任何人、不要上传到公开仓库。
-- 密钥一旦丢失，就无法再签出同签名的更新包，用户只能卸载重装（数据会丢失），
-  所以请至少备份一份到安全的地方（如加密的移动硬盘/密码管理器附件）。
-- 只有一直用同一把密钥签名，后续版本才能覆盖升级并保留数据。
